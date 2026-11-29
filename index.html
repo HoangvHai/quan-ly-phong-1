@@ -195,5 +195,68 @@
             </div>
             <div style="font-size:14px;">${bg.NoiDung}</div>
           </div>`;
-      }).join("");
+      }).join("");const listMai = document.getElementById("listNgayMai");
+const listQua = document.getElementById("listHomQua");
+listMai.innerHTML = "";
+listQua.innerHTML = "";
+[...appData.congViec].reverse().forEach(cv => {
+const html = <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0; margin-bottom:8px; font-size:14px;"> <div>${cv.NoiDung}</div> <div style="font-size:11px; color:#64748b; margin-top:4px;">${cv.Ngay} - ${cv.NguoiPhuTrach}</div> </div>;
+if (cv.PhanLoai === "Việc cần làm ngày mai") listMai.innerHTML += html;
+else listQua.innerHTML += html;
+});
+}
+async function postData(payload) {
+await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+await loadData();
+}
+async function addDoiTuong() {
+const row = [
+document.getElementById("dtId").value,
+document.getElementById("dtName").value,
+document.getElementById("dtYear").value,
+document.getElementById("dtStatus").value,
+""
+];
+await postData({ action: "add", sheet: "DoiTuong", row });
+toggleForm('formAddDT');
+}
+async function editDoiTuong(id, ten, nam, tinhTrang, ghiChu) {
+const newStatus = prompt("Cập nhật tình trạng cho " + ten + ":", tinhTrang);
+if (newStatus === null) return;
+const newNote = prompt("Cập nhật ghi chú cho " + ten + ":", ghiChu);
+if (newNote === null) return;
+await postData({ action: "updateDoiTuong", sheet: "DoiTuong", id, values: [ten, nam, newStatus, newNote] });
+}
+async function addBanGiao() {
+const row = [
+new Date().toLocaleString("vi-VN"),
+document.getElementById("bgLoai").value,
+document.getElementById("bgDoiTuong").value,
+document.getElementById("bgNoiDung").value,
+currentUser.Ten
+];
+await postData({ action: "add", sheet: "BanGiao_LenCon", row });
+document.getElementById("bgNoiDung").value = "";
+}
+async function addCongViec() {
+const row = [
+new Date().toLocaleDateString("vi-VN"),
+document.getElementById("cvPhanLoai").value,
+document.getElementById("cvNoiDung").value,
+"Đã ghi nhận",
+currentUser.Ten
+];
+await postData({ action: "add", sheet: "CongViec", row });
+document.getElementById("cvNoiDung").value = "";
+}
+function switchTab(tabId, btn) {
+document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+document.getElementById(tabId).classList.remove("hidden");
+document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+}
+function toggleForm(id) {
+document.getElementById(id).classList.toggle("hidden");
+}
+loadData();
 
