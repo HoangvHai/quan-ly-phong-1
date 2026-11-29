@@ -2,73 +2,234 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
   <title>Quản Lý Phòng 1</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #f1f5f9; color: #1e293b; margin: 0; padding: 15px; }
+    * {
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+    body {
+      background: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 15px;
+    }
     .hidden { display: none !important; }
-    .login-box { max-width: 360px; margin: 60px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; }
-    .login-box h1 { color: #1d4ed8; font-size: 22px; margin-bottom: 8px; }
-    .login-box input { width: 100%; font-size: 24px; text-align: center; letter-spacing: 8px; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; margin: 15px 0; }
-    .btn { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
-    .btn:hover { background: #1d4ed8; }
-    .btn-full { width: 100%; padding: 12px; font-size: 16px; }
+    .login-box {
+      max-width: 360px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .login-box h1 {
+      color: #1d4ed8;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .login-box input {
+      width: 100%;
+      font-size: 24px;
+      text-align: center;
+      letter-spacing: 8px;
+      padding: 10px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+    }
     .btn-green { background: #16a34a; }
-    .btn-gray { background: #e2e8f0; color: #334155; }
-    .btn-red { background: #fee2e2; color: #b91c1c; }
-    .container { max-width: 900px; margin: 0 auto; }
-    .card { background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 15px; }
-    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 15px; padding-bottom: 4px; }
-    .tab-btn { background: #fff; color: #475569; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .tab-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 15px; }
-    input, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; width: 100%; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-    th { background: #f8fafc; font-weight: 600; }
-    .badge { padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
-    .badge-ok { background: #dcfce7; color: #166534; }
-    .badge-warn { background: #fee2e2; color: #991b1b; }
-    .log-item { padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 10px; background: #f8fafc; }
-    .log-alert { background: #fef2f2; border-color: #fca5a5; }
-    .cv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
-    .cv-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+    .btn-gray {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-red {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 15px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 15px;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      background: #fff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 15px;
+    }
+    input, select {
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th { background: #f8fafc; }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .badge-warn {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .log-item {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .log-alert {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+    .cv-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+    }
   </style>
 </head>
 <body>
 
   <div id="loginScreen" class="login-box">
     <h1>PHÒNG 1 - QUẢN LÝ</h1>
-    <p style="color:#64748b; font-size:14px;">Nhập mã PIN nhân viên hoặc quản lý</p>
-    <input type="password" id="pinInput" maxlength="6" placeholder="••••">
-    <button onclick="login()" class="btn btn-full">Đăng nhập</button>
-    <p id="loginMsg" style="color:#dc2626; font-size:14px; margin-top:12px;"></p>
+    <p style="color:#64748b;font-size:14px;">
+      Nhập mã PIN nhân viên hoặc quản lý
+    </p>
+    <input type="password" id="pinInput"
+      maxlength="6" placeholder="••••">
+    <button onclick="login()"
+      class="btn btn-full">Đăng nhập</button>
+    <p id="loginMsg"
+      style="color:#dc2626;font-size:14px;margin-top:12px;">
+    </p>
   </div>
 
   <div id="mainApp" class="container hidden">
     <div class="card header">
       <div>
-        <h2 style="margin:0; color:#1e40af; font-size:18px;">HỆ THỐNG QUẢN LÝ PHÒNG 1</h2>
-        <p style="margin:4px 0 0; font-size:14px; color:#475569;">Xin chào: <strong id="userInfo"></strong></p>
+        <h2 style="margin:0;color:#1e40af;font-size:18px;">
+          HỆ THỐNG QUẢN LÝ PHÒNG 1
+        </h2>
+        <p style="margin:4px 0 0;font-size:14px;">
+          Xin chào: <strong id="userInfo"></strong>
+        </p>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button onclick="loadData()" class="btn btn-gray">Làm mới</button>
-        <button onclick="logout()" class="btn btn-red">Đăng xuất</button>
+      <div style="display:flex;gap:8px;">
+        <button onclick="loadData()"
+          class="btn btn-gray">Làm mới</button>
+        <button onclick="logout()"
+          class="btn btn-red">Đăng xuất</button>
       </div>
     </div>
 
     <div class="tabs">
-      <button onclick="switchTab('tabDoiTuong', this)" class="tab-btn active">1. Đối tượng nuôi dưỡng</button>
-      <button onclick="switchTab('tabBanGiao', this)" class="tab-btn">2. Bàn giao & Lên cơn</button>
-      <button onclick="switchTab('tabCongViec', this)" class="tab-btn">3. Công việc (Hôm qua / Ngày mai)</button>
+      <button onclick="switchTab('tabDT', this)"
+        class="tab-btn active">
+        1. Đối tượng
+      </button>
+      <button onclick="switchTab('tabBG', this)"
+        class="tab-btn">
+        2. Bàn giao & Lên cơn
+      </button>
+      <button onclick="switchTab('tabCV', this)"
+        class="tab-btn">
+        3. Công việc
+      </button>
     </div>
 
-    <div id="tabDoiTuong" class="card tab-content">
+    <div id="tabDT" class="card tab-content">
       <div class="header" style="margin-bottom:12px;">
-        <h3 style="margin:0; font-size:16px;">Danh sách đối tượng nuôi dưỡng</h3>
-        <button id="btnAddDT" onclick="toggleForm('formAddDT')" class="btn btn-green hidden">+ Thêm đối tượng</button>
+        <h3 style="margin:0;font-size:16px;">
+          Danh sách đối tượng nuôi dưỡng
+        </h3>
+        <button id="btnAddDT"
+          onclick="toggleForm('formAddDT')"
+          class="btn btn-green hidden">
+          + Thêm đối tượng
+        </button>
       </div>
 
       <div id="formAddDT" class="form-grid hidden">
@@ -76,14 +237,20 @@
         <input id="dtName" placeholder="Họ và tên">
         <input id="dtYear" placeholder="Năm sinh">
         <input id="dtStatus" placeholder="Tình trạng">
-        <button onclick="addDoiTuong()" class="btn">Lưu đối tượng</button>
+        <button onclick="addDoiTuong()"
+          class="btn">Lưu đối tượng</button>
       </div>
 
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>Mã</th><th>Họ tên</th><th>Năm sinh</th><th>Tình trạng</th><th>Ghi chú</th><th>Thao tác</th>
+              <th>Mã</th>
+              <th>Họ tên</th>
+              <th>Năm sinh</th>
+              <th>Tình trạng</th>
+              <th>Ghi chú</th>
+              <th>Sửa</th>
             </tr>
           </thead>
           <tbody id="tableDoiTuong"></tbody>
@@ -91,38 +258,59 @@
       </div>
     </div>
 
-    <div id="tabBanGiao" class="card tab-content hidden">
-      <h3 style="margin-top:0; font-size:16px;">Ghi nhận Bàn giao ca / Đối tượng lên cơn</h3>
+    <div id="tabBG" class="card tab-content hidden">
+      <h3 style="margin-top:0;font-size:16px;">
+        Bàn giao ca / Đối tượng lên cơn
+      </h3>
       <div class="form-grid">
         <select id="bgLoai">
-          <option value="Bàn giao ca">Bàn giao ca</option>
-          <option value="Lên cơn / Diễn biến bất thường">Cảnh báo: Lên cơn</option>
+          <option value="Bàn giao ca">
+            Bàn giao ca
+          </option>
+          <option value="Lên cơn">
+            Cảnh báo: Lên cơn
+          </option>
         </select>
-        <input id="bgDoiTuong" placeholder="Tên đối tượng / Toàn phòng">
-        <input id="bgNoiDung" placeholder="Nội dung chi tiết / Xử lý...">
-        <button onclick="addBanGiao()" class="btn">Ghi nhận</button>
+        <input id="bgDoiTuong"
+          placeholder="Tên đối tượng / Toàn phòng">
+        <input id="bgNoiDung"
+          placeholder="Nội dung chi tiết...">
+        <button onclick="addBanGiao()"
+          class="btn">Ghi nhận</button>
       </div>
       <div id="listBanGiao"></div>
     </div>
 
-    <div id="tabCongViec" class="card tab-content hidden">
-      <h3 style="margin-top:0; font-size:16px;">Theo dõi công việc</h3>
+    <div id="tabCV" class="card tab-content hidden">
+      <h3 style="margin-top:0;font-size:16px;">
+        Theo dõi công việc
+      </h3>
       <div class="form-grid">
         <select id="cvPhanLoai">
-          <option value="Việc cần làm ngày mai">Việc cần làm ngày mai</option>
-          <option value="Việc đã làm hôm qua">Việc đã làm hôm qua</option>
+          <option value="Việc cần làm ngày mai">
+            Việc cần làm ngày mai
+          </option>
+          <option value="Việc đã làm hôm qua">
+            Việc đã làm hôm qua
+          </option>
         </select>
-        <input id="cvNoiDung" placeholder="Nội dung công việc...">
-        <button onclick="addCongViec()" class="btn">Thêm việc</button>
+        <input id="cvNoiDung"
+          placeholder="Nội dung công việc...">
+        <button onclick="addCongViec()"
+          class="btn">Thêm việc</button>
       </div>
 
       <div class="cv-grid">
         <div class="cv-box" style="background:#fffbeb;">
-          <h4 style="margin-top:0; color:#92400e;">📌 Việc cần làm ngày mai</h4>
+          <h4 style="margin-top:0;color:#92400e;">
+            📌 Việc cần làm ngày mai
+          </h4>
           <div id="listNgayMai"></div>
         </div>
         <div class="cv-box" style="background:#ecfdf5;">
-          <h4 style="margin-top:0; color:#065f46;">✅ Việc đã làm hôm qua</h4>
+          <h4 style="margin-top:0;color:#065f46;">
+            ✅ Việc đã làm hôm qua
+          </h4>
           <div id="listHomQua"></div>
         </div>
       </div>
@@ -130,133 +318,238 @@
   </div>
 
   <script>
-    const API_URL = "https://google.com";
+    var API_URL =
+      "https://google.com" +
+      "AKfycbyw6th4MpFtvssAvCUr4pE1rxD7lujP" +
+      "6K84c6wV-PuE2Rb0nHXhI8Vp5jJkrqDYT4Wn8g/exec";
 
-    let appData = { users: [], doiTuong: [], banGiao: [], congViec: [] };
-    let currentUser = null;
+    var appData = {
+      users: [],
+      doiTuong: [],
+      banGiao: [],
+      congViec: []
+    };
+    var currentUser = null;
+
+    function getEl(id) {
+      return document.getElementById(id);
+    }
 
     async function loadData() {
-      document.getElementById("loginMsg").innerText = "Đang kết nối dữ liệu...";
+      getEl("loginMsg").innerText =
+        "Đang kết nối dữ liệu...";
       try {
-        const res = await fetch(API_URL + "?action=getData");
+        var res = await fetch(
+          API_URL + "?action=getData"
+        );
         appData = await res.json();
-        document.getElementById("loginMsg").innerText = "";
+        getEl("loginMsg").innerText = "";
         if (currentUser) renderAll();
       } catch (err) {
-        document.getElementById("loginMsg").innerText = "Lỗi kết nối Google Sheet!";
+        getEl("loginMsg").innerText =
+          "Lỗi kết nối Google Sheet!";
       }
     }
 
     async function login() {
-      const pin = document.getElementById("pinInput").value.trim();
+      var pin = getEl("pinInput").value.trim();
       if (!pin) return;
-      if (!appData.users || !appData.users.length) await loadData();
-      
-      const user = appData.users.find(u => String(u.PIN) === pin);
+      if (!appData.users || !appData.users.length) {
+        await loadData();
+      }
+      var user = appData.users.find(function(u) {
+        return String(u.PIN) === pin;
+      });
       if (user) {
         currentUser = user;
-        document.getElementById("loginScreen").classList.add("hidden");
-        document.getElementById("mainApp").classList.remove("hidden");
-        document.getElementById("userInfo").innerText = user.Ten + " (" + user.VaiTro + ")";
+        getEl("loginScreen").classList.add("hidden");
+        getEl("mainApp").classList.remove("hidden");
+        getEl("userInfo").innerText =
+          user.Ten + " (" + user.VaiTro + ")";
         if (user.VaiTro === "Quản lý") {
-          document.getElementById("btnAddDT").classList.remove("hidden");
+          getEl("btnAddDT").classList.remove("hidden");
         }
         renderAll();
       } else {
-        document.getElementById("loginMsg").innerText = "Mã PIN không đúng!";
+        getEl("loginMsg").innerText =
+          "Mã PIN không đúng!";
       }
     }
 
     function logout() {
       currentUser = null;
-      document.getElementById("pinInput").value = "";
-      document.getElementById("mainApp").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
+      getEl("pinInput").value = "";
+      getEl("mainApp").classList.add("hidden");
+      getEl("loginScreen").classList.remove("hidden");
     }
 
     function renderAll() {
-      document.getElementById("tableDoiTuong").innerHTML = appData.doiTuong.map(dt => `
-        <tr>
-          <td><strong>${dt.ID}</strong></td>
-          <td>${dt.HoTen}</td>
-          <td>${dt.NamSinh}</td>
-          <td><span class="badge ${String(dt.TinhTrang).toLowerCase().includes('cơn') ? 'badge-warn' : 'badge-ok'}">${dt.TinhTrang}</span></td>
-          <td>${dt.GhiChu || ''}</td>
-          <td><button onclick="editDoiTuong('${dt.ID}', '${dt.HoTen}', '${dt.NamSinh}', '${dt.TinhTrang}', '${dt.GhiChu || ''}')" style="color:#2563eb; background:none; border:none; cursor:pointer; text-decoration:underline;">Sửa</button></td>
-        </tr>
-      `).join("");
-
-      document.getElementById("listBanGiao").innerHTML = [...appData.banGiao].reverse().map(bg => {
-        const isAlert = String(bg.Loai).includes("Lên cơn");
-        return `
-          <div class="log-item ${isAlert ? 'log-alert' : ''}">
-            <div style="font-size:12px; color:#64748b; margin-bottom:4px;">
-              <strong style="color:${isAlert ? '#dc2626' : '#2563eb'}">${bg.Loai} - ${bg.DoiTuong}</strong> • ${bg.ThoiGian} (${bg.NguoiThucHien})
-            </div>
-            <div style="font-size:14px;">${bg.NoiDung}</div>
-          </div>`;
-      }).join("");const listMai = document.getElementById("listNgayMai");
-const listQua = document.getElementById("listHomQua");
+      var tbody = getEl("tableDoiTuong");
+      tbody.innerHTML = "";
+      appData.doiTuong.forEach(function(dt) {
+        var tr = document.createElement("tr");
+        var st = String(dt.TinhTrang).toLowerCase();
+        var isWarn = st.indexOf("cơn") !== -1;
+        var bCls = isWarn ? "badge-warn" : "badge-ok";
+        var note = dt.GhiChu || "";
+var td1 = document.createElement("td");
+td1.innerText = dt.ID;
+var td2 = document.createElement("td");
+td2.innerText = dt.HoTen;
+var td3 = document.createElement("td");
+td3.innerText = dt.NamSinh;
+var td4 = document.createElement("td");
+var sp = document.createElement("span");
+sp.className = "badge " + bCls;
+sp.innerText = dt.TinhTrang;
+td4.appendChild(sp);
+var td5 = document.createElement("td");
+td5.innerText = note;
+var td6 = document.createElement("td");
+var btn = document.createElement("button");
+btn.innerText = "Sửa";
+btn.style.color = "#2563eb";
+btn.onclick = function() {
+editDoiTuong(
+dt.ID, dt.HoTen,
+dt.NamSinh, dt.TinhTrang, note
+);
+};
+td6.appendChild(btn);
+tr.append(td1, td2, td3, td4, td5, td6);
+tbody.appendChild(tr);
+});
+var listBG = getEl("listBanGiao");
+listBG.innerHTML = "";
+var bgArr = appData.banGiao.slice().reverse();
+bgArr.forEach(function(bg) {
+var isAl = String(bg.Loai).indexOf("cơn") !== -1;
+var box = document.createElement("div");
+box.className = isAl
+? "log-item log-alert" : "log-item";
+var top = document.createElement("div");
+top.style.fontSize = "12px";
+top.style.color = "#64748b";
+top.innerText = bg.Loai + " - " +
+bg.DoiTuong + " | " + bg.ThoiGian +
+" (" + bg.NguoiThucHien + ")";
+var body = document.createElement("div");
+body.style.fontSize = "14px";
+body.style.marginTop = "4px";
+body.innerText = bg.NoiDung;
+box.append(top, body);
+listBG.appendChild(box);
+});
+var listMai = getEl("listNgayMai");
+var listQua = getEl("listHomQua");
 listMai.innerHTML = "";
 listQua.innerHTML = "";
-[...appData.congViec].reverse().forEach(cv => {
-const html = <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0; margin-bottom:8px; font-size:14px;"> <div>${cv.NoiDung}</div> <div style="font-size:11px; color:#64748b; margin-top:4px;">${cv.Ngay} - ${cv.NguoiPhuTrach}</div> </div>;
-if (cv.PhanLoai === "Việc cần làm ngày mai") listMai.innerHTML += html;
-else listQua.innerHTML += html;
+var cvArr = appData.congViec.slice().reverse();
+cvArr.forEach(function(cv) {
+var item = document.createElement("div");
+item.style.background = "#fff";
+item.style.padding = "8px";
+item.style.borderRadius = "6px";
+item.style.border = "1px solid #e2e8f0";
+item.style.marginBottom = "8px";
+var t1 = document.createElement("div");
+t1.style.fontSize = "14px";
+t1.innerText = cv.NoiDung;
+var t2 = document.createElement("div");
+t2.style.fontSize = "11px";
+t2.style.color = "#64748b";
+t2.innerText = cv.Ngay + " - " +
+cv.NguoiPhuTrach;
+item.append(t1, t2);
+if (cv.PhanLoai === "Việc cần làm ngày mai") {
+listMai.appendChild(item);
+} else {
+listQua.appendChild(item);
+}
 });
 }
 async function postData(payload) {
-await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+await fetch(API_URL, {
+method: "POST",
+body: JSON.stringify(payload)
+});
 await loadData();
 }
 async function addDoiTuong() {
-const row = [
-document.getElementById("dtId").value,
-document.getElementById("dtName").value,
-document.getElementById("dtYear").value,
-document.getElementById("dtStatus").value,
+var row = [
+getEl("dtId").value,
+getEl("dtName").value,
+getEl("dtYear").value,
+getEl("dtStatus").value,
 ""
 ];
-await postData({ action: "add", sheet: "DoiTuong", row });
-toggleForm('formAddDT');
+await postData({
+action: "add",
+sheet: "DoiTuong",
+row: row
+});
+toggleForm("formAddDT");
 }
-async function editDoiTuong(id, ten, nam, tinhTrang, ghiChu) {
-const newStatus = prompt("Cập nhật tình trạng cho " + ten + ":", tinhTrang);
-if (newStatus === null) return;
-const newNote = prompt("Cập nhật ghi chú cho " + ten + ":", ghiChu);
-if (newNote === null) return;
-await postData({ action: "updateDoiTuong", sheet: "DoiTuong", id, values: [ten, nam, newStatus, newNote] });
+async function editDoiTuong(
+id, ten, nam, tt, gc
+) {
+var nSt = prompt("Tình trạng " + ten + ":", tt);
+if (nSt === null) return;
+var nGc = prompt("Ghi chú " + ten + ":", gc);
+if (nGc === null) return;
+await postData({
+action: "updateDoiTuong",
+sheet: "DoiTuong",
+id: id,
+values: [ten, nam, nSt, nGc]
+});
 }
 async function addBanGiao() {
-const row = [
+var row = [
 new Date().toLocaleString("vi-VN"),
-document.getElementById("bgLoai").value,
-document.getElementById("bgDoiTuong").value,
-document.getElementById("bgNoiDung").value,
+getEl("bgLoai").value,
+getEl("bgDoiTuong").value,
+getEl("bgNoiDung").value,
 currentUser.Ten
 ];
-await postData({ action: "add", sheet: "BanGiao_LenCon", row });
-document.getElementById("bgNoiDung").value = "";
+await postData({
+action: "add",
+sheet: "BanGiao_LenCon",
+row: row
+});
+getEl("bgNoiDung").value = "";
 }
 async function addCongViec() {
-const row = [
+var row = [
 new Date().toLocaleDateString("vi-VN"),
-document.getElementById("cvPhanLoai").value,
-document.getElementById("cvNoiDung").value,
+getEl("cvPhanLoai").value,
+getEl("cvNoiDung").value,
 "Đã ghi nhận",
 currentUser.Ten
 ];
-await postData({ action: "add", sheet: "CongViec", row });
-document.getElementById("cvNoiDung").value = "";
+await postData({
+action: "add",
+sheet: "CongViec",
+row: row
+});
+getEl("cvNoiDung").value = "";
 }
 function switchTab(tabId, btn) {
-document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
-document.getElementById(tabId).classList.remove("hidden");
-document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+var tabs = document.querySelectorAll(
+".tab-content"
+);
+tabs.forEach(function(el) {
+el.classList.add("hidden");
+});
+getEl(tabId).classList.remove("hidden");
+var btns = document.querySelectorAll(".tab-btn");
+btns.forEach(function(b) {
+b.classList.remove("active");
+});
 btn.classList.add("active");
 }
 function toggleForm(id) {
-document.getElementById(id).classList.toggle("hidden");
+getEl(id).classList.toggle("hidden");
 }
 loadData();
 
