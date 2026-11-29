@@ -39,7 +39,6 @@
 </head>
 <body>
 
-  <!-- MÀN HÌNH ĐĂNG NHẬP -->
   <div id="loginScreen" class="login-box">
     <h1>PHÒNG 1 - QUẢN LÝ</h1>
     <p style="color:#64748b; font-size:14px;">Nhập mã PIN nhân viên hoặc quản lý</p>
@@ -48,7 +47,6 @@
     <p id="loginMsg" style="color:#dc2626; font-size:14px; margin-top:12px;"></p>
   </div>
 
-  <!-- GIAO DIỆN CHÍNH -->
   <div id="mainApp" class="container hidden">
     <div class="card header">
       <div>
@@ -61,14 +59,12 @@
       </div>
     </div>
 
-    <!-- CÁC TAB CHỨC NĂNG -->
     <div class="tabs">
       <button onclick="switchTab('tabDoiTuong', this)" class="tab-btn active">1. Đối tượng nuôi dưỡng</button>
       <button onclick="switchTab('tabBanGiao', this)" class="tab-btn">2. Bàn giao & Lên cơn</button>
       <button onclick="switchTab('tabCongViec', this)" class="tab-btn">3. Công việc (Hôm qua / Ngày mai)</button>
     </div>
 
-    <!-- TAB 1: ĐỐI TƯỢNG -->
     <div id="tabDoiTuong" class="card tab-content">
       <div class="header" style="margin-bottom:12px;">
         <h3 style="margin:0; font-size:16px;">Danh sách đối tượng nuôi dưỡng</h3>
@@ -95,7 +91,6 @@
       </div>
     </div>
 
-    <!-- TAB 2: BÀN GIAO & LÊN CƠN -->
     <div id="tabBanGiao" class="card tab-content hidden">
       <h3 style="margin-top:0; font-size:16px;">Ghi nhận Bàn giao ca / Đối tượng lên cơn</h3>
       <div class="form-grid">
@@ -110,7 +105,6 @@
       <div id="listBanGiao"></div>
     </div>
 
-    <!-- TAB 3: CÔNG VIỆC -->
     <div id="tabCongViec" class="card tab-content hidden">
       <h3 style="margin-top:0; font-size:16px;">Theo dõi công việc</h3>
       <div class="form-grid">
@@ -136,8 +130,7 @@
   </div>
 
   <script>
-    // DÁN LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO DƯỚI ĐÂY:
-    const API_URL = "https://script.google.com/macros/s/AKfycbyw6th4MpFtvssAvCUr4pE1rxD7lujP6K84c6wV-PuE2Rb0nHXhI8Vp5jJkrqDYT4Wn8g/exec";
+    const API_URL = "https://google.com";
 
     let appData = { users: [], doiTuong: [], banGiao: [], congViec: [] };
     let currentUser = null;
@@ -150,14 +143,14 @@
         document.getElementById("loginMsg").innerText = "";
         if (currentUser) renderAll();
       } catch (err) {
-        document.getElementById("loginMsg").innerText = "Chưa kết nối được Google Sheet (Kiểm tra lại API_URL)!";
+        document.getElementById("loginMsg").innerText = "Lỗi kết nối Google Sheet!";
       }
     }
 
     async function login() {
       const pin = document.getElementById("pinInput").value.trim();
       if (!pin) return;
-      if (!appData.users.length) await loadData();
+      if (!appData.users || !appData.users.length) await loadData();
       
       const user = appData.users.find(u => String(u.PIN) === pin);
       if (user) {
@@ -170,7 +163,7 @@
         }
         renderAll();
       } else {
-        document.getElementById("loginMsg").innerText = "Mã PIN không đúng hoặc chưa tải được dữ liệu!";
+        document.getElementById("loginMsg").innerText = "Mã PIN không đúng!";
       }
     }
 
@@ -198,3 +191,9 @@
         return `
           <div class="log-item ${isAlert ? 'log-alert' : ''}">
             <div style="font-size:12px; color:#64748b; margin-bottom:4px;">
+              <strong style="color:${isAlert ? '#dc2626' : '#2563eb'}">${bg.Loai} - ${bg.DoiTuong}</strong> • ${bg.ThoiGian} (${bg.NguoiThucHien})
+            </div>
+            <div style="font-size:14px;">${bg.NoiDung}</div>
+          </div>`;
+      }).join("");
+
